@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AAZHI — LinkedIn Post Card</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;background:#eef4ff;overflow:hidden;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#16223f}
+  .card{position:relative;width:1080px;height:1350px;padding:64px 72px;display:flex;flex-direction:column;background:
+    radial-gradient(circle at 90% 8%,rgba(225,29,72,.10),transparent 32%),
+    radial-gradient(circle at 8% 92%,rgba(37,99,235,.12),transparent 36%),
+    #eef4ff}
+  .dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,70,140,.10) 1px,transparent 1.1px);background-size:16px 16px;opacity:.7}
+  .top{position:relative;z-index:2;display:flex;align-items:center;gap:16px}
+  .logo{width:64px;height:64px;border-radius:18px;background:#101a33;display:grid;place-items:center;border:1px solid rgba(120,160,255,.25);box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
+  .logo svg{width:38px;height:38px}
+  .brand{font-size:30px;font-weight:800;letter-spacing:-.03em}
+  .brand span{color:#e11d48}
+  .badge{margin-left:auto;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid rgba(30,55,100,.14);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2b3a5c}
+  .headline{position:relative;z-index:2;margin-top:54px;font-size:76px;line-height:1.02;font-weight:800;letter-spacing:-.045em}
+  .headline em{font-style:normal;display:block;color:#e11d48}
+  .sub{position:relative;z-index:2;margin-top:24px;font-size:25px;line-height:1.45;color:#3b4a68;max-width:840px}
+  .grid{position:relative;z-index:2;margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .feature{background:#fff;border:1px solid rgba(30,55,100,.12);border-radius:18px;padding:22px 24px;box-shadow:0 10px 28px -20px rgba(20,40,80,.35)}
+  .feature .ic{font-size:30px;line-height:1}
+  .feature .t{margin-top:12px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .feature .d{margin-top:6px;font-size:16px;line-height:1.4;color:#3b4a68}
+  .shot{position:relative;z-index:2;margin-top:38px;height:330px;border-radius:20px;overflow:hidden;border:1px solid rgba(30,55,100,.16);box-shadow:0 24px 60px -32px rgba(20,40,80,.5)}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .foot{position:relative;z-index:2;margin-top:auto;padding-top:28px;border-top:1px solid rgba(30,55,100,.14);display:flex;align-items:center;gap:20px}
+  .url{font-size:18px;font-weight:600;color:#1d4ed8;word-break:break-all}
+  .tags{margin-left:auto;text-align:right;font-size:14px;font-weight:600;color:#3b4a68;line-height:1.5}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="dots"></div>
+    <div class="top">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="lg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ff8fa8"/><stop offset=".55" stop-color="#e11d48"/><stop offset="1" stop-color="#2a0618"/></radialGradient></defs><rect width="32" height="32" rx="10" fill="#101a33"/><circle cx="16" cy="16" r="8" fill="none" stroke="#4aa8ff" stroke-width="1.6"/><circle cx="16" cy="16" r="5" fill="url(#lg)"/><ellipse cx="16" cy="16" rx="12" ry="4" transform="rotate(-24 16 16)" fill="none" stroke="#60a5fa" stroke-width=".8"/></svg>
+      </div>
+      <div class="brand">AA<span>ZHI</span></div>
+      <div class="badge">Open Source · Built end to end</div>
+    </div>
+
+    <div class="headline">Your AI assistant,<em>that gets work done.</em></div>
+    <div class="sub">A production-ready personal assistant with a live neural-network core, real voice, 150+ app actions and a drag-and-drop workflow builder.</div>
+
+    <div class="grid">
+      <div class="feature"><div class="ic">🧠</div><div class="t">Neural network UI</div><div class="d">Three.js energy core, two-layer orbital app topology, workflow-aware animated links.</div></div>
+      <div class="feature"><div class="ic">🎙️</div><div class="t">Real voice loop</div><div class="d">Mic → reasoning → spoken reply, with barge-in and type-while-you-talk.</div></div>
+      <div class="feature"><div class="ic">🔌</div><div class="t">150+ app actions</div><div class="d">Composio (Gmail, Calendar, Drive, Sheets, Notion) + Browserbase cloud browsing.</div></div>
+      <div class="feature"><div class="ic">⚙️</div><div class="t">Workflow builder</div><div class="d">Real drag-and-drop, approval gates, schedules and persisted run history.</div></div>
+    </div>
+
+    <div class="shot"><img src="screenshots/02-network.png" alt="AAZHI network" /></div>
+
+    <div class="foot">
+      <div>
+        <div style="font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#3b4a68">GitHub</div>
+        <div class="url">github.com/dhanushkaruppan/AAZHI-Personal-assistent</div>
+      </div>
+      <div class="tags">#AI #Agents #LLM #NextJS<br/>#TypeScript #Supabase #OpenSource</div>
+    </div>
+  </div>
+</body>
+</html>
