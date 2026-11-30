@@ -1,0 +1,13 @@
+{
+  "name": "aazhi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AAZHI - pixel-faithful frontend + Next.js backend (Gemini, Composio, Browserbase, Supabase)",
+  "scripts": {
+    "sync": "npm --prefix backend run build",
+    "build": "npm --prefix backend run build",
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "typecheck": "npm --prefix backend exec tsc --noEmit"
+  }
+}

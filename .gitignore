@@ -1,0 +1,20 @@
+# dependencies / build output
+**/node_modules/
+**/.next/
+**/.turbo/
+**/tsconfig.tsbuildinfo
+backend/public/aazhi/
+
+# local secrets
+backend/.env.local
+backend/.env*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# logs
+*.log
+npm-debug.log*
