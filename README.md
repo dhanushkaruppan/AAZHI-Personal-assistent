@@ -74,21 +74,21 @@ flowchart LR
     API[api.js<br/>bearer token client]
   end
 
-  subgraph Next.js["Next.js 14 (single origin)"]
-    MW[Middleware<br/>CORS + security headers]
-    CHAT[/api/chat]
-    STATE[/api/state]
-    AUTH[/api/auth]
-    TOOLS[/api/tools + /api/auth-configs]
-    WF[/api/workflows + /run]
-    FILES[/api/files + /download]
+  subgraph NextJS["Next.js 14 (single origin)"]
+    MW["Middleware<br/>CORS + security headers"]
+    CHAT["/api/chat"]
+    STATE["/api/state"]
+    AUTH["/api/auth"]
+    TOOLS["/api/tools + /api/auth-configs"]
+    WF["/api/workflows + /run"]
+    FILES["/api/files + /download"]
   end
 
   subgraph Providers
-    GEM[Gemini 3.6 Flash<br/>multi-key rotation]
-    COMP[Composio v3<br/>150+ apps]
-    BB[Browserbase<br/>cloud browser]
-    SUP[(Supabase<br/>Auth + Postgres + RLS)]
+    GEM["Gemini 3.6 Flash<br/>multi-key rotation"]
+    COMP["Composio v3<br/>150+ apps"]
+    BB["Browserbase<br/>cloud browser"]
+    SUP[("Supabase<br/>Auth + Postgres + RLS")]
   end
 
   UI --> API --> MW
@@ -101,7 +101,7 @@ flowchart LR
   CHAT --> GEM
   CHAT --> COMP
   CHAT --> BB
-  CHAT -. fallback .-> LOCAL[Local intent router]
+  CHAT -. fallback .-> LOCAL["Local intent router"]
   LOCAL --> COMP
   LOCAL --> BB
 ```
