@@ -162,10 +162,10 @@ function fallbackReply(tools: any[], question: string) {
 
 // Retries transient Gemini failures (free-tier 429 rate limits, 503 overload) with backoff.
 async function generateWithRetry(model: any, params: any, maxRetries = 2): Promise<GenerateContentResult> {
-  const backoffs = [3000, 8000];
+  const backoffs = [1500, 4000];
   for (let attempt = 0; ; attempt++) {
     try {
-      return await model.generateContent(params, { timeout: 45000 });
+      return await model.generateContent(params, { timeout: 18000 });
     } catch (err: any) {
       const status = err?.status;
       if ((status === 429 || status === 503) && attempt < maxRetries) {
@@ -198,8 +198,9 @@ async function withGeminiKeys<T>(
         cooldownKey(key.id, 60 * 60 * 1000);   // daily quota exhausted
       } else if (err?.status === 503) {
         cooldownKey(key.id, 2 * 60 * 1000);     // overloaded, retry soon
+      } else {
+        cooldownKey(key.id, 60 * 1000);         // timeout / network drop: brief rest
       }
-      // Timeouts / network drops: rotate immediately without cooldown.
     }
   }
   throw lastError || new Error('No Gemini key could complete the request');
