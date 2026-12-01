@@ -131,6 +131,43 @@ On Windows you can simply double-click **`START-AAZHI-PROD.bat`** from the proje
 
 ---
 
+## Connect OpenCode / Antigravity IDE (AAZHI as coding agent)
+
+The repo ships an **MCP server** that turns AAZHI into a coding-agent toolkit for
+both OpenCode and Google Antigravity IDE. It exposes 11 tools:
+
+| Group | Tools |
+| --- | --- |
+| Repository | `repo_read_file`, `repo_write_file`, `repo_list_files`, `repo_search`, `repo_run_command`, `repo_project_info` |
+| AAZHI backend | `aazhi_status`, `aazhi_chat`, `aazhi_workflows_list`, `aazhi_workflow_run`, `aazhi_connections` |
+
+All `repo_*` paths are confined to this repository; `repo_run_command` uses an
+allowlist with no shell, so destructive commands are refused.
+
+**Setup (one time):**
+```bash
+cd AAZHI/backend && npm install
+# start the backend so the aazhi_* tools can reach it
+npm start
+```
+
+**OpenCode** — project config is already in `opencode.json`. From this folder run:
+```bash
+opencode mcp list      # should show: ✓ aazhi  connected
+opencode               # tools are available as tools.aazhi_* / repo_*
+```
+If it shows `needs authentication`, open OpenCode and run `/mcps` → select `aazhi`.
+Config changes reload automatically; use `/reload` to force a refresh.
+
+**Antigravity IDE** — workspace config is already in `.agents/mcp_config.json`.
+Open this folder as your workspace, then: editor agent panel → **… → MCP Servers →
+Manage MCP Servers → Refresh**. `aazhi` appears with its tools enabled.
+
+Agent guidance lives in `AAZHI.md` (OpenCode `instructions`) so the agent knows to
+read before writing, run `npm run typecheck` after TS edits, and never commit secrets.
+
+---
+
 ## Configuration
 
 | Variable | Purpose |

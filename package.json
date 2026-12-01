@@ -8,6 +8,7 @@
     "build": "npm --prefix backend run build",
     "start": "npm --prefix backend start",
     "dev": "npm --prefix backend run dev",
+    "mcp": "npm --prefix backend run mcp",
     "typecheck": "npm --prefix backend exec tsc --noEmit"
   }
 }

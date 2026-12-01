@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "aazhi": {
+      "command": "node",
+      "args": ["backend/mcp-server.mjs"],
+      "env": {},
+      "tools": {
+        "repo_project_info": { "eager": true },
+        "repo_read_file": { "eager": true },
+        "repo_search": { "eager": true },
+        "repo_write_file": { "eager": true },
+        "repo_run_command": { "eager": true },
+        "aazhi_status": { "eager": true },
+        "aazhi_chat": { "eager": true },
+        "aazhi_workflows_list": { "eager": true },
+        "aazhi_workflow_run": { "eager": true },
+        "aazhi_connections": { "eager": true }
+      }
+    }
+  }
+}

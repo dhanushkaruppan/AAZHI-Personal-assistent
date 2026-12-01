@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AAZHI.md"],
+  "mcp": {
+    "servers": {
+      "aazhi": {
+        "type": "local",
+        "command": ["node", "backend/mcp-server.mjs"],
+        "cwd": "."
+      }
+    }
+  }
+}
