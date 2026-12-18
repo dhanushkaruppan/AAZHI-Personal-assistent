@@ -131,6 +131,23 @@ On Windows you can simply double-click **`START-AAZHI-PROD.bat`** from the proje
 
 ---
 
+## Run AAZHI like a desktop app (Windows)
+
+No browser tabs, no visible terminal — AAZHI opens in its own window with a taskbar icon.
+
+1. Double-click **`desktop/AAZHI Install.bat`** once. This adds **AAZHI** shortcuts to your Desktop and Start Menu.
+2. Double-click the **AAZHI** desktop icon from then on. The launcher starts the backend silently if needed and opens the app in an Edge/Chrome app window.
+3. Optional, fully reversible:
+   - **`desktop/AAZHI Enable Autostart.bat`** — start AAZHI automatically when you sign into Windows.
+   - **`desktop/AAZHI Disable Autostart.bat`** — remove that auto-start entry.
+   - **`desktop/AAZHI Stop.bat`** — stop the local backend when you are done.
+
+**Install from the browser instead:** open <http://localhost:3000/> in Edge/Chrome and use **… → Apps → Install AAZHI** (or the install icon in the address bar). The PWA manifest, icons and service worker are served from `/aazhi/`. Auto-start is still available via the scripts above.
+
+> The backend must be running for chat, voice, workflows and connected apps. The launcher handles it automatically; if it fails, check `backend/.data/desktop-launcher.log`.
+
+---
+
 ## Connect OpenCode / Antigravity IDE (AAZHI as coding agent)
 
 The repo ships an **MCP server** that turns AAZHI into a coding-agent toolkit for
@@ -237,6 +254,9 @@ AAZHI/
 │   ├── api.js                      Authenticated API client
 │   ├── network.js                  Three.js core, links, focus mode, packets
 │   ├── styles.css                  Design system (dark stage + light UI)
+│   ├── manifest.webmanifest        PWA manifest (install as app)
+│   ├── sw.js                       Minimal network-first service worker
+│   ├── icons/                      PWA + Windows shortcut icons
 │   └── vendor/three.module.js
 ├── backend/                        Next.js 14 server
 │   ├── src/app/api/                11 REST route handlers
@@ -251,6 +271,12 @@ AAZHI/
 │   ├── INTEGRATION.md              Wiring map, caveats, feature matrix
 │   ├── ARCHITECTURE.md             Request/auth flow
 │   └── TROUBLESHOOTING.md          Common fixes
+├── desktop/                        Windows desktop launcher + shortcuts
+│   ├── AAZHI Desktop.vbs           Silent backend start + app window
+│   ├── AAZHI Install.bat           Create Desktop/Start Menu shortcuts
+│   ├── AAZHI Enable Autostart.bat
+│   ├── AAZHI Disable Autostart.bat
+│   └── AAZHI Stop.bat
 ├── START-AAZHI-PROD.bat             One-click production
 ├── START-AAZHI-DEV.bat              Legacy two-server dev
 └── README.md

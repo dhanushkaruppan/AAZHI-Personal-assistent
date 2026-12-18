@@ -17,11 +17,13 @@ if (!existsSync(source)) {
 rmSync(destination, { recursive: true, force: true });
 mkdirSync(destination, { recursive: true });
 
-for (const file of ['index.html', 'app.js', 'api.js', 'network.js', 'styles.css']) {
+for (const file of ['index.html', 'app.js', 'api.js', 'network.js', 'styles.css', 'manifest.webmanifest', 'sw.js']) {
   copyFileSync(path.join(source, file), path.join(destination, file));
 }
 
 mkdirSync(path.join(destination, 'vendor'), { recursive: true });
 copyFileSync(path.join(source, 'vendor', 'three.module.js'), path.join(destination, 'vendor', 'three.module.js'));
+
+cpSync(path.join(source, 'icons'), path.join(destination, 'icons'), { recursive: true });
 
 console.log(`Synced AAZHI UI -> ${destination}`);

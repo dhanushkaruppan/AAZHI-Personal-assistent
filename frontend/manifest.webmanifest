@@ -1,0 +1,19 @@
+{
+  "name": "AAZHI — Personal AI Assistant",
+  "short_name": "AAZHI",
+  "description": "Voice, chat, web browsing, files and workflows — all through one personal AI assistant.",
+  "id": "/aazhi/",
+  "start_url": "/aazhi/index.html",
+  "scope": "/aazhi/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#eef4ff",
+  "theme_color": "#eef4ff",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
